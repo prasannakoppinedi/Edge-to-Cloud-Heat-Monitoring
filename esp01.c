@@ -127,7 +127,7 @@ void esp01_connectAP() // Define a function that performs the operation indicate
 	Write_str_LCD("AT+CWJAP"); // Call the indicated function to perform its operation.
 	delay_ms(1000); // Call the indicated function to perform its operation.
 	//need to change the wifi network name and password
-	UART0_Str("AT+CWJAP=\"Rajesh\",\"123456789\"\r\n"); // Join the Wi-Fi network using the configured SSID and password; replace these with your network credentials.
+	UART0_Str("AT+CWJAP=\"prasanna\",\"1234567899\"\r\n"); // Join the Wi-Fi network using the configured SSID and password; replace these with your network credentials.
 	i=0;memset(buff,'\0',200); // Update the variable or hardware register shown in this statement.
 	while(i<4); // Repeat the following statement or block while this condition remains true.
 	delay_ms(2500); // Call the indicated function to perform its operation.
@@ -184,11 +184,11 @@ void esp01_sendToThingspeak(char val,int n) // Define a function that performs t
 		//need to change the thingspeak write API key accordind to your channel
 		if(n==1) // Execute the following block only when this condition is true.
 		{ // Begin the function or control-structure block.
-		UART0_Str("GET /update?api_key=RZELB4TI91RDMXHV&field1="); // Begin an HTTP GET request to update ThingSpeak field 1.
+		UART0_Str("GET /update?api_key=8WIX4EJFIYUW88VY&field1="); // Begin an HTTP GET request to update ThingSpeak field 1.
 		} // End the current function or control-structure block.
 		else // Execute this alternative block when the preceding condition is false.
 		{ // Begin the function or control-structure block.
-		UART0_Str("GET /update?api_key=RZELB4TI91RDMXHV&field2="); // Begin an HTTP GET request to update ThingSpeak field 2.
+		UART0_Str("GET /update?api_key=8WIX4EJFIYUW88VY&field2="); // Begin an HTTP GET request to update ThingSpeak field 2.
 		} // End the current function or control-structure block.
 		UART0_Int(val); // Convert val to decimal text and transmit it through UART0.
 		UART0_Str("\r\n"); // Call the indicated function to perform its operation.
